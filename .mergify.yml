@@ -45,7 +45,14 @@ merge_protections:
     success_conditions:
       - "#changes-requested-reviews-by = 0"
       - "#review-threads-unresolved = 0"
-      - "#review-requested = 0"
+      # GitHub asks devs to review every pull request to a default branch,
+      # whoever opened it (the "Request a review from devs" ruleset): a bot's
+      # needs a review only where its repository's review rules say so.
+      - or:
+          - "#review-requested = 0"
+          - author = dependabot[bot]
+          - author = renovate[bot]
+          - author = mergify-ci-bot
 
   - name: 📕 PR description
     if: []
