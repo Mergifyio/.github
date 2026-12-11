@@ -25,12 +25,6 @@ pull_request_rules:
           - review threads unresolved
 
 merge_protections:
-  - name: No Manual Merge
-    if:
-      - label = manual merge
-    success_conditions:
-      - label != manual merge
-
   - name: Do not merge
     description: A comment on the pull request says why it is held and what lifts the hold.
     if:
